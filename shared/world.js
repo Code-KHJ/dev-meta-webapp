@@ -7,8 +7,8 @@ export const rooms = {
   nursery: ['유치부', '작은 마음을 위한 포근한 공간', '06'],
 };
 export const seats = {
-  sanctuary: Object.fromEntries(Array.from({length:8}, (_,i) => ['chair-'+i, {x:i%2?-2.6:2.6,z:Math.floor(i/2)*1.7-1.7}])),
-  music: {drums:{x:0,z:.2}},
+  sanctuary: Object.fromEntries(Array.from({length:8}, (_,i) => ['chair-'+i, {x:i%2?-2.6:2.6,z:Math.floor(i/2)*1.7-1.7,heading:Math.PI}])),
+  music: {drums:{x:0,z:.2,heading:Math.PI}},
 };
 export const obstacles = {
   lobby:[[-2.7,2.7,-2.9,-1.1],[-5.5,-2.5,.2,1.8],[2.5,5.5,.2,1.8]],
@@ -17,6 +17,7 @@ export const obstacles = {
   dining:[[-5,-1,-2.8,-1.2],[1,5,-2.8,-1.2]],
   school:[[-2.7,2.7,-2.8,-1.2]], nursery:[],
 };
+export const bounds={minX:-10,maxX:10,minZ:-5,maxZ:10};
 export function canWalk(room,x,z) {
-  return Object.hasOwn(rooms,room) && Number.isFinite(x) && Number.isFinite(z) && x>=-7 && x<=7 && z>=-5 && z<=6 && !(obstacles[room]||[]).some(([a,b,c,d])=>x>a&&x<b&&z>c&&z<d);
+  return Object.hasOwn(rooms,room) && Number.isFinite(x) && Number.isFinite(z) && x>=bounds.minX && x<=bounds.maxX && z>=bounds.minZ && z<=bounds.maxZ && !(obstacles[room]||[]).some(([a,b,c,d])=>x>a&&x<b&&z>c&&z<d);
 }
